@@ -2,6 +2,8 @@
 
 BIN lookup CLI in TypeScript, with the binlist-data dataset in SQLite
 
+![A card's BIN resolving to an issuer lookup response](docs/hero.jpg)
+
 `binlist` downloads the open [binlist-data](https://github.com/Techbuddie-Solutions/binlist-data)
 dataset once, stores it in a local SQLite file, and answers lookups offline in about 35 ms.
 
