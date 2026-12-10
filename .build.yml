@@ -1,0 +1,34 @@
+image: debian/stable
+packages:
+  - curl
+  - ca-certificates
+  - git
+
+environment:
+  MISE_YES: "1"
+
+secrets:
+  - c9bef520-481c-4f50-b2bc-854e6c80cf4a # id_ed25519 (sr.ht clone)
+
+sources:
+  - git@git.sr.ht:~nicoandmee/binlist
+
+tasks:
+  - setup: |
+      set -euxo pipefail
+      curl https://mise.run | sh
+      cd binlist
+      ~/.local/bin/mise trust
+      ~/.local/bin/mise install
+      ~/.local/bin/mise x -- node --version
+      ~/.local/bin/mise x -- aube ci
+
+  - check: |
+      set -euxo pipefail
+      cd binlist
+      ~/.local/bin/mise x -- aubr check
+
+  - smoke: |
+      set -euxo pipefail
+      cd binlist
+      ~/.local/bin/mise x -- node dist/bin.mjs --version

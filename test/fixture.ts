@@ -1,0 +1,13 @@
+export const HEADER =
+  "bin,brand,type,category,issuer,issuer_phone,issuer_url,alpha_2,alpha_3,country,source,seen";
+
+export const FIXTURE_CSV = [
+  HEADER,
+  "45717,PRIVATE LABEL,DEBIT,,,,,US,USA,UNITED STATES,iannuttall,2020-12-24",
+  "457173,VISA,DEBIT,CLASSIC,JYSKE BANK,,,DK,DNK,DENMARK,merged,2025-02-11",
+  "002102,PRIVATE LABEL,CREDIT,STANDARD,CHINA MERCHANTS BANK,95555,https://english.cmbchina.com,CN,CHN,CHINA,venelinkochev,2025-02-11",
+  "011300,LOCAL BRAND,DEBIT,PROPRIETARY ATM,\"BDO UNIBANK, INC.\",,,PH,PHL,PHILIPPINES,venelinkochev,2025-02-11",
+  "510510,MASTERCARD,CREDIT,,100% BANK_X,,,US,USA,UNITED STATES,merged,2025-02-11",
+  "510511,MASTERCARD,CREDIT,,1000 BANKS,,,US,USA,UNITED STATES,merged,2025-02-11",
+  "",
+].join("\n");
