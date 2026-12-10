@@ -7,6 +7,25 @@ BIN lookup CLI in TypeScript, with the binlist-data dataset in SQLite
 `binlist` downloads the open [binlist-data](https://github.com/Techbuddie-Solutions/binlist-data)
 dataset once, stores it in a local SQLite file, and answers lookups offline in about 35 ms.
 
+## What's a BIN?
+
+A BIN (bank identification number) is the leading 6 to 8 digits of a card number. ISO/IEC 7812
+calls the same thing an issuer identification number (IIN); "BIN" is the industry shorthand.
+
+Those digits are not random. Card schemes allocate ranges to the banks and processors that issue
+cards, and the leading digits encode the scheme and the product line, so a BIN is really a routing
+label. Networks use it to send an authorization to the right issuer and apply that issuer's
+interchange and rules; merchants use it to show the card brand, choose a currency of settlement,
+and score a transaction before the full number leaves the browser.
+
+What a BIN tells you: the issuing institution, its country and contact details, the card brand, and
+whether the product is credit, debit or prepaid.
+
+What it does not tell you: anything about the cardholder. A bank can put every card in a product
+line behind one BIN, so a match identifies a *class* of cards, not an account. The issuer of record
+is also not always the name on the card — co-branded, white-label and agent-banking programs put a
+retailer or fintech in front of a sponsoring bank, and ranges get reassigned as issuers merge.
+
 ## Requirements
 
 - Node.js 24 or later. The CLI uses the built-in `node:sqlite` module, so it has no runtime
