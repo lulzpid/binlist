@@ -22,9 +22,14 @@ What a BIN tells you: the issuing institution, its country and contact details, 
 whether the product is credit, debit or prepaid.
 
 What it does not tell you: anything about the cardholder. A bank can put every card in a product
-line behind one BIN, so a match identifies a *class* of cards, not an account. The issuer of record
+line behind one BIN, so a match identifies a _class_ of cards, not an account. The issuer of record
 is also not always the name on the card — co-branded, white-label and agent-banking programs put a
 retailer or fintech in front of a sponsoring bank, and ranges get reassigned as issuers merge.
+
+Cybercriminals also use BINs to select stolen card numbers, favoring ranges they believe are more
+likely to approve fraudulent purchases or less likely to trigger 3-D Secure checks such as Verified
+by Visa (VBV) or Mastercard SecureCode (MSC). Those outcomes are not BIN properties: issuers,
+merchants and risk engines make authorization and authentication decisions for each transaction.
 
 ## Requirements
 
